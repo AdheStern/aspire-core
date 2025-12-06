@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aspire-core
+    env: python
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: pip install poetry && poetry config virtualenvs.create false && poetry install --without dev
+    startCommand: poetry run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: POETRY_VERSION
+        value: 1.8.0
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: ALLOWED_ORIGINS
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
